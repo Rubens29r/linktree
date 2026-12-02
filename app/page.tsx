@@ -1,37 +1,26 @@
 import Profile from "@/components/Profile";
-import LinkCard from "@/components/LinkCard";
-import Socials from "@/components/Socials";
+import BoutonLien from "@/components/BoutonLien";
+import Grain from "@/components/Grain";
 import config from "@/data/config";
 
 export default function Home() {
-  const { links, theme } = config;
+  const { links } = config;
 
   return (
-    <main
-      className={`
-        min-h-screen
-        ${theme.background}
-        py-12 px-4
-      `}
-    >
-      <div className="max-w-md mx-auto">
-        {/* Profil (Avatar + Bio) */}
+    <main className="relative min-h-screen overflow-hidden bg-[#0a0a0a] text-white px-5 pt-12 pb-10">
+      <Grain />
+      <div className="relative max-w-md mx-auto">
+        {/* Photo, nom en tag, titre */}
         <Profile />
 
-        {/* Liste des liens */}
-        <div className="flex flex-col gap-4">
-          {links.map((link, index) => (
-            <LinkCard key={index} link={link} />
+        {/* Les liens */}
+        <ul className="mt-10 flex flex-col gap-3.5">
+          {links.map((link) => (
+            <BoutonLien key={link.title} link={link} />
           ))}
-        </div>
+        </ul>
 
-        {/* Icônes réseaux sociaux */}
-        <Socials />
-
-        {/* Footer */}
-        <p className={`text-center mt-8 text-xs ${theme.textSecondary}`}>
-          Made with ❤️
-        </p>
+        <p className="mt-12 text-center text-[11px] tracking-[0.3em] text-white/35 lowercase">riag0to</p>
       </div>
     </main>
   );

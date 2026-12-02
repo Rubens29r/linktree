@@ -4,14 +4,9 @@
 
 export interface Link {
   title: string;
-  url: string;
-  icon?: string; // Emoji ou nom d'icône
-}
-
-export interface Social {
-  platform: string;
-  url: string;
-  icon: string;
+  url: string; // "#" = pas encore ouvert : le bouton affiche « bientôt »
+  logo?: string; // Logo à droite du bouton (noms dans components/Logos.tsx)
+  tampon?: string; // Tampon rouge qui tremble sur le bouton (ex. « Toujours à vendre »)
 }
 
 export interface Profile {
@@ -21,20 +16,9 @@ export interface Profile {
   avatar: string;
 }
 
-export interface Theme {
-  background: string; // Classe Tailwind pour le fond
-  cardBackground: string;
-  cardHover: string;
-  textPrimary: string;
-  textSecondary: string;
-  accent: string;
-}
-
 export interface Config {
   profile: Profile;
   links: Link[];
-  socials: Social[];
-  theme: Theme;
 }
 
 // ============================================
@@ -42,66 +26,47 @@ export interface Config {
 // ============================================
 
 const config: Config = {
-  // 👤 Ton profil
+  // 👤 Ton profil (le nom s'affiche en tag rouge)
   profile: {
-    name: "Riagoto",
+    name: "Riag0to",
     title: "Créateur de contenu",
     bio: "Passionné d'auto",
     avatar: "/avatar.jpg", // Place ton image dans /public/avatar.jpg
   },
 
-  // 🔗 Tes liens principaux (ajoute autant que tu veux !)
+  // 🔗 Tes liens, dans l'ordre d'affichage
   links: [
     {
       title: "Ma chaîne YouTube",
       url: "https://www.youtube.com/@Riagot0",
+      logo: "youtube",
     },
     {
       title: "Mon TikTok",
       url: "https://www.tiktok.com/@riagot0",
+      logo: "tiktok",
     },
     {
       title: "Mon Instagram",
       url: "https://www.instagram.com/riag0to/",
+      logo: "instagram",
     },
     {
       title: "Groupe Citroën C3 Crew",
       url: "https://t.me/citroenC3_crew",
+      logo: "telegram",
     },
     {
-      title: "Groupe Roulibre - Arrive bientôt",
+      title: "Mon annonce",
+      url: "https://www.leboncoin.fr/ad/voitures/3311005569",
+      logo: "leboncoin",
+      tampon: "Toujours à vendre",
+    },
+    {
+      title: "Groupe Roulibre",
       url: "#",
     },
   ],
-
-  // 🌐 Icônes réseaux sociaux (footer)
-  socials: [
-    {
-      platform: "YouTube",
-      url: "https://www.youtube.com/@Riagot0",
-      icon: "youtube",
-    },
-    {
-      platform: "TikTok",
-      url: "https://www.tiktok.com/@riagot0",
-      icon: "tiktok",
-    },
-    {
-      platform: "Instagram",
-      url: "https://www.instagram.com/riag0to/",
-      icon: "instagram",
-    },
-  ],
-
-  // 🎨 Thème (personnalise les couleurs !)
-  theme: {
-    background: "bg-gradient-to-br from-blue-950 via-blue-900 to-cyan-900",
-    cardBackground: "bg-white/10 backdrop-blur-sm",
-    cardHover: "hover:bg-white/20 hover:scale-[1.02]",
-    textPrimary: "text-white",
-    textSecondary: "text-white/80",
-    accent: "text-cyan-400",
-  },
 };
 
 export default config;
